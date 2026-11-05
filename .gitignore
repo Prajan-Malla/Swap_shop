@@ -1,10 +1,27 @@
+# Node / React
 node_modules/
 dist/
 build/
+.vite/
+
+# Environment / secrets
 .env
 .env.*
 !.env.example
+
+# Java / Maven
+**/target/
+
+# IntelliJ
 .idea/
+*.iml
+
+# VS Code
 .vscode/
+
+# Logs
 *.log
-target/
+
+# OS files
+.DS_Store
+Thumbs.db
