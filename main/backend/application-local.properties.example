@@ -1,0 +1,2 @@
+# Copy this file to application-local.properties (git-ignored) and fill in your values.
+spring.datasource.password=your-postgres-password

@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/target
+**/.idea
+**/.vscode
+backend/uploads
+# Never ship local secrets into the image
+backend/application-local.properties
+**/.env
+**/.env.*

@@ -25,3 +25,10 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Uploaded listing images and local secrets
+main/backend/uploads/
+main/backend/application-local.properties
+
+# Frontend build copied into the backend (Docker does this)
+main/backend/src/main/resources/static/

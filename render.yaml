@@ -1,0 +1,39 @@
+# Render Blueprint: creates the database and the web service in one step.
+# Render dashboard → New → Blueprint → pick this repo.
+databases:
+  - name: swap-shop-db
+    plan: free
+    databaseName: swap_shop
+    user: swap_shop
+
+services:
+  - type: web
+    name: swap-shop
+    runtime: docker
+    plan: free
+    dockerfilePath: ./main/Dockerfile
+    dockerContext: ./main
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: swap-shop-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: swap-shop-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: swap-shop-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: swap-shop-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: swap-shop-db
+          property: password
+      - key: COOKIE_SECURE
+        value: "true"
